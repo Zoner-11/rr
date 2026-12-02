@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bone Boost — a safe tweaker for ROB RUN</title>
+<meta name="description" content="Bone Boost: graphics, Windows and NVIDIA settings for ROB RUN in one app. No injection, EAC-safe, reversible. Windows 10/11, 64-bit.">
+<meta property="og:title" content="Bone Boost">
+<meta property="og:description" content="A safe tweaker for ROB RUN — graphics, Windows and NVIDIA settings in one app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --line:rgba(255,255,255,.1); --card:#0d0d0f; --muted:#8a8a90; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:#000; color:#fff; font:400 16px/1.6 "Inter",system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  .serif { font-family:"Playfair Display",Georgia,serif; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 28px; }
+  .bg { position:fixed; inset:0; z-index:-2; background:radial-gradient(900px 500px at 50% -5%, rgba(255,255,255,.07), transparent 70%), #000; }
+  .stars { position:fixed; inset:0; z-index:-1; opacity:.5; background-image:radial-gradient(1px 1px at 20% 30%, #fff, transparent),radial-gradient(1px 1px at 70% 60%, #fff, transparent),radial-gradient(1px 1px at 40% 80%, #bbb, transparent),radial-gradient(1px 1px at 85% 25%, #fff, transparent),radial-gradient(1px 1px at 55% 15%, #999, transparent),radial-gradient(1px 1px at 10% 70%, #fff, transparent); background-size:600px 600px; }
+  nav { position:sticky; top:0; z-index:40; backdrop-filter:blur(10px); background:rgba(0,0,0,.45); border-bottom:1px solid var(--line); }
+  .nav { display:flex; align-items:center; justify-content:space-between; height:66px; gap:16px; }
+  .brand { display:flex; align-items:center; gap:9px; font-weight:600; }
+  .brand pre { font:700 3.6px/3.6px ui-monospace,Consolas,monospace; }
+  .links { display:flex; gap:28px; color:var(--muted); font-size:14.5px; }
+  .links a:hover { color:#fff; }
+  .right { display:flex; align-items:center; gap:12px; }
+  .langsw { display:flex; gap:3px; padding:4px; border:1px solid var(--line); border-radius:999px; }
+  .langsw button { padding:5px 10px; border:0; border-radius:999px; background:transparent; color:var(--muted); font:600 12px/1 "Inter"; cursor:pointer; }
+  .langsw button.on { background:#fff; color:#000; }
+  .ghpill { padding:8px 16px; border:1px solid var(--line); border-radius:999px; font-size:14px; }
+  .ghpill:hover { background:rgba(255,255,255,.08); }
+  .hero { position:relative; text-align:center; padding:92px 0 40px; }
+  .eyebrow { display:inline-block; margin-bottom:22px; padding:6px 14px; border:1px solid var(--line); border-radius:999px; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  h1 { font-size:76px; line-height:1.02; font-weight:500; letter-spacing:-.01em; }
+  h1 i { font-style:italic; color:#cfcfcf; }
+  .sub { max-width:600px; margin:22px auto 32px; color:#c3c3c8; font-size:18px; }
+  .cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; gap:8px; height:52px; padding:0 28px; border-radius:999px; font-weight:600; font-size:15.5px; transition:transform .12s, background .15s, box-shadow .15s; }
+  .btn:active { transform:scale(.98); }
+  .btn.primary { background:#fff; color:#000; }
+  .btn.primary:hover { box-shadow:0 10px 30px rgba(255,255,255,.18); }
+  .btn.ghost { border:1px solid var(--line); }
+  .btn.ghost:hover { background:rgba(255,255,255,.07); }
+  .meta { margin-top:18px; color:var(--muted); font-size:13.5px; }
+  .showcase { position:relative; margin:56px auto 0; max-width:1000px; }
+  .showcase::before { content:""; position:absolute; inset:-40px -10px 30px; z-index:-1; background:radial-gradient(60% 50% at 50% 40%, rgba(255,255,255,.08), transparent 70%); filter:blur(10px); }
+  .win { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#070708; box-shadow:0 40px 120px rgba(0,0,0,.7); text-align:left; }
+  .win .tb { display:flex; align-items:center; height:38px; padding:0 14px; background:#0b0b0d; border-bottom:1px solid var(--line); gap:7px; }
+  .dot { width:11px; height:11px; border-radius:50%; } .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+  .tb b { flex:1; text-align:center; font:500 12px/1 "Inter"; color:var(--muted); margin-right:40px; }
+  .win .body { display:grid; grid-template-columns:184px 1fr; min-height:308px; }
+  .sb { background:#0a0a0c; border-right:1px solid var(--line); padding:16px 12px; }
+  .sb .bb { display:flex; align-items:center; gap:8px; padding:4px 8px 16px; font-weight:600; font-size:14px; }
+  .sb .bb pre { font:700 2.6px/2.6px ui-monospace,monospace; }
+  .sb a { display:flex; align-items:center; gap:10px; height:34px; padding:0 10px; border-radius:9px; color:#b9b9bf; font-size:13.5px; }
+  .sb a.on { background:#17171a; color:#fff; }
+  .sb a .ic { width:14px; height:14px; border:1.5px solid currentColor; border-radius:4px; opacity:.6; }
+  .pane { padding:22px 24px; }
+  .pane h3 { font:600 20px/1 "Inter"; margin-bottom:4px; }
+  .pane .d { color:var(--muted); font-size:13px; margin-bottom:18px; }
+  .pcards { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .pc { border:1px solid var(--line); border-radius:13px; padding:16px; background:var(--card); }
+  .pc b { font-size:15px; } .pc p { color:var(--muted); font-size:12.5px; margin:6px 0 14px; }
+  .pc span { display:inline-block; padding:7px 16px; border-radius:999px; background:#fff; color:#000; font-size:12.5px; font-weight:600; }
+  section { padding:88px 0; }
+  .kicker { text-align:center; color:var(--muted); font-size:13px; letter-spacing:.16em; text-transform:uppercase; }
+  .h2 { text-align:center; font-size:46px; font-weight:500; margin:14px 0 48px; letter-spacing:-.01em; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .f { border:1px solid var(--line); border-radius:18px; padding:26px; background:linear-gradient(180deg, rgba(255,255,255,.03), transparent); transition:border-color .2s, transform .2s; }
+  .f:hover { border-color:rgba(255,255,255,.25); transform:translateY(-3px); }
+  .f b { display:block; font-size:18px; margin-bottom:8px; } .f p { color:var(--muted); font-size:14.5px; }
+  .safety { text-align:center; } .safety .h2 { margin-bottom:20px; }
+  .safety p { max-width:720px; margin:0 auto; color:#c3c3c8; font-size:17px; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:28px; }
+  .chip { padding:9px 16px; border:1px solid var(--line); border-radius:999px; font-size:13.5px; color:#dadada; } .chip b { color:#fff; }
+  .final { text-align:center; } .final h2 { font-size:54px; font-weight:500; } .final p { color:var(--muted); margin:16px 0 30px; }
+  footer { border-top:1px solid var(--line); padding:34px 0 60px; text-align:center; color:var(--muted); font-size:13px; } footer a:hover { color:#fff; }
+  @media (max-width:820px){ .links{display:none;} h1{font-size:46px;} .h2{font-size:34px;} .final h2{font-size:38px;} .grid{grid-template-columns:1fr;} .win .body{grid-template-columns:1fr;} .sb{display:none;} .pcards{grid-template-columns:1fr;} }
+.shot{display:block;width:100%;max-width:820px;margin:0 auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 40px 120px rgba(0,0,0,.7);}</style>
+</head>
+<body>
+<div class="bg"></div><div class="stars"></div>
+
+<nav><div class="wrap nav">
+  <div class="brand"><pre aria-hidden="true">               ......
+          .+#@@@@@@@@@@#+.
+       .*@@@@@@@@@@@@@@@@@#*:.
+      *@@@@@@@@@@@@@@@@@@@#+..:
+    :@@@@@@@@@@@@+.:***@@@@:.....
+   +@@@@@@@@@@@#.   .*+#@@@+  .:+.
+  :###########@:    :..*@*+#+  .++:+:
+ :########+:.:@*      :*#**##..+##++*
+ ********:    :@*.  :*#@#####@#++++::.
+:********.     :#*++@@@@@@@@#::++**+**+
++********+      *++#@***##*+:*+:    +:
++*++++++++     +*+#*:::+++**..      .
+++++++++++   :#+:+:   .*+*:
+:+++++++::. .@:                    ::
+ ::::::::::.+: .     .           .+++
+  ::::::.:++*. ++.  :*:           :*+*.
+   .:.....:+:.  :****#@.       .::++:+***:
+     ..... ..     *#*##@+  ..+#***++*@#@@#
+        .          :####@#++*:::***#######.
+                    :@#####****##########*:
+                     ::::+*#**********+.</pre>Bone Boost</div>
+  <div class="links"><a href="#features"><span data-i="nav.features"></span></a><a href="#safety"><span data-i="nav.safety"></span></a><a href="#download"><span data-i="nav.download"></span></a></div>
+  <div class="right">
+    <div class="langsw" id="langsw"><button data-l="ru">RU</button><button data-l="en">EN</button><button data-l="uk">UK</button></div>
+    <a class="ghpill" href="https://github.com/Zoner-11/robrun_booster">GitHub ↗</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow"><span data-i="hero.eyebrow"></span></span>
+  <h1 class="serif"><span data-i="hero.h1a"></span><br><i><span data-i="hero.h1b"></span></i></h1>
+  <p class="sub"><span data-i="hero.sub"></span></p>
+  <div class="cta" id="download">
+    <a class="btn primary" href="https://github.com/Zoner-11/robrun_booster/releases/latest/download/bone-boost.exe"><span data-i="btn.download"></span></a>
+    <a class="btn ghost" href="https://github.com/Zoner-11/robrun_booster/releases/latest"><span data-i="btn.all"></span></a>
+  </div>
+  <p class="meta"><span data-i="hero.meta"></span></p>
+  <div class="showcase"><img id="shot" class="shot" alt="Bone Boost" width="800" height="500" src="preview-en.jpg"></div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <div class="kicker"><span data-i="feat.kicker"></span></div>
+  <div class="h2 serif"><span data-i="feat.h2"></span></div>
+  <div class="grid">
+    <div class="f"><b><span data-i="f.boost"></span></b><p><span data-i="f.boost.d"></span></p></div>
+    <div class="f"><b><span data-i="f.gfx"></span></b><p><span data-i="f.gfx.d"></span></p></div>
+    <div class="f"><b><span data-i="f.win"></span></b><p><span data-i="f.win.d"></span></p></div>
+    <div class="f"><b><span data-i="f.nv"></span></b><p><span data-i="f.nv.d"></span></p></div>
+    <div class="f"><b><span data-i="f.stretch"></span></b><p><span data-i="f.stretch.d"></span></p></div>
+    <div class="f"><b><span data-i="f.colour"></span></b><p><span data-i="f.colour.d"></span></p></div>
+    <div class="f"><b><span data-i="f.profiles"></span></b><p><span data-i="f.profiles.d"></span></p></div>
+    <div class="f"><b><span data-i="f.tray"></span></b><p><span data-i="f.tray.d"></span></p></div>
+    <div class="f"><b><span data-i="f.rl"></span></b><p><span data-i="f.rl.d"></span></p></div>
+  </div>
+</div></section>
+
+<section id="safety" class="safety"><div class="wrap">
+  <div class="kicker"><span data-i="safe.kicker"></span></div>
+  <div class="h2 serif"><span data-i="safe.h2"></span></div>
+  <p><span data-i="safe.text"></span></p>
+  <div class="chips">
+    <span class="chip"><span data-i="chip.eac"></span></span><span class="chip"><span data-i="chip.hkcu"></span></span><span class="chip"><span data-i="chip.rev"></span></span><span class="chip"><span data-i="chip.svc"></span></span>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2 class="serif"><span data-i="final.h2"></span></h2>
+  <p><span data-i="final.p"></span></p>
+  <a class="btn primary" href="https://github.com/Zoner-11/robrun_booster/releases/latest/download/bone-boost.exe"><span data-i="btn.download"></span></a>
+</div></section>
+
+<footer><div class="wrap"><a href="https://github.com/Zoner-11/robrun_booster">Zoner-11/robrun_booster</a> · <span data-i="foot"></span></div></footer>
+
+<script>
+const L = {"en":{"nav.features":"Features","nav.safety":"Safety","nav.download":"Download","hero.eyebrow":"For ROB RUN · Windows 10/11","hero.h1a":"Bone Boost","hero.h1b":"raises ROB RUN","hero.sub":"Graphics, Windows and NVIDIA settings in one app. No injection, EAC-safe, and every change is reversible.","btn.download":"Download for Windows","btn.all":"All versions","hero.meta":"Free · 64-bit · Russian / English / Ukrainian · no installation","app.boost":"Boost","app.boost.d":"Presets only tick the items. Everything applies on “Apply”.","app.m.dash":"Dashboard","app.m.boost":"Boost","app.m.gfx":"Graphics","app.m.win":"Windows","app.m.nv":"NVIDIA","app.m.stretch":"Stretch","app.m.rl":"Roulette","app.m.set":"Settings","p.balance":"Balance","p.balance.d":"Turns off heavy effects, keeps the picture close to default.","p.perf":"Performance","p.perf.d":"All Graphics items plus system tweaks for more FPS.","p.potato":"Potato","p.potato.d":"Lowest geometry and load for the weakest machines.","p.clear":"Clear","p.clear.d":"Removes every tick. Nothing is written.","p.select":"Select","p.clearb":"Clear","feat.kicker":"What it does","feat.h2":"Everything in one window","f.boost":"Boost","f.boost.d":"Presets — Balance, Performance, Potato — that write graphics settings into the game file.","f.gfx":"Graphics & Tweaks","f.gfx.d":"Individual switches: SSR, grass, water, LOD, textures, anisotropy and more.","f.win":"Windows","f.win.d":"Power plan, lower background programs while playing, HAGS state and safe HKCU tweaks.","f.nv":"NVIDIA","f.nv.d":"Writes a driver profile and a smooth mode — FPS cap, low latency, V-Sync.","f.stretch":"Stretch","f.stretch.d":"Sets the monitor resolution and GPU scaling, with a 15-second revert.","f.colour":"Colour","f.colour.d":"Saturation and gamma over the screen while you play. Game files stay untouched.","f.profiles":"Profiles","f.profiles.d":"Save your own setting sets and share them by a short code.","f.tray":"Tray & hotkey","f.tray.d":"Ctrl+Alt+F10 toggles stretch, right from the tray.","f.rl":"Roulette tracker","f.rl.d":"A statistics tool you fill in by hand. It never reads the game.","safe.kicker":"Built to be safe","safe.h2":"Nothing that risks a ban","safe.text":"Bone Boost changes only the game's settings file and your Windows user settings (HKCU). It never opens or touches the game process, never injects and never changes game files — so it is safe for EAC. The driver profile and the settings file are changed only while ROB RUN is closed, and everything is backed up first.","chip.eac":"<b>EAC-safe</b> — never injects","chip.hkcu":"Only <b>HKCU</b> and the settings file","chip.rev":"<b>Reversible</b> — full backups","chip.svc":"No background services","final.h2":"Make ROB RUN yours","final.p":"Download once. It updates itself from GitHub.","foot":"Not affiliated with ROB RUN or its developers."},"ru":{"nav.features":"Возможности","nav.safety":"Безопасность","nav.download":"Скачать","hero.eyebrow":"Для ROB RUN · Windows 10/11","hero.h1a":"Bone Boost","hero.h1b":"прокачивает ROB RUN","hero.sub":"Настройки графики, Windows и NVIDIA в одном окне. Без инъекций, безопасно для EAC, всё откатывается.","btn.download":"Скачать для Windows","btn.all":"Все версии","hero.meta":"Бесплатно · 64-bit · русский / английский / украинский · без установки","app.boost":"Буст","app.boost.d":"Пресет только отмечает пункты. Всё пишется по кнопке «Применить».","app.m.dash":"Главная","app.m.boost":"Буст","app.m.gfx":"Графика","app.m.win":"Windows","app.m.nv":"NVIDIA","app.m.stretch":"Растяг","app.m.rl":"Рулетка","app.m.set":"Настройки","p.balance":"Баланс","p.balance.d":"Выключает тяжёлые эффекты, картинка близка к обычной.","p.perf":"Быстродействие","p.perf.d":"Все пункты «Графики» плюс системные твики ради FPS.","p.potato":"Картошка","p.potato.d":"Минимум геометрии и нагрузки для слабых ПК.","p.clear":"Сбросить","p.clear.d":"Снимает все отметки. Ничего не пишется.","p.select":"Выбрать","p.clearb":"Сбросить","feat.kicker":"Что умеет","feat.h2":"Всё в одном окне","f.boost":"Буст","f.boost.d":"Пресеты — «Баланс», «Быстродействие», «Картошка» — пишут настройки графики в файл игры.","f.gfx":"Графика и твики","f.gfx.d":"Отдельные переключатели: SSR, трава, вода, LOD, текстуры, анизотропия и другое.","f.win":"Windows","f.win.d":"План электропитания, приоритет фоновых программ, состояние HAGS и безопасные твики HKCU.","f.nv":"NVIDIA","f.nv.d":"Пишет профиль драйвера и плавный режим — лимит FPS, низкая задержка, V-Sync.","f.stretch":"Растяг","f.stretch.d":"Ставит разрешение монитора и масштабирование видеокартой, возврат за 15 секунд.","f.colour":"Цвет","f.colour.d":"Насыщенность и гамма поверх экрана во время игры. Файлы игры не меняются.","f.profiles":"Профили","f.profiles.d":"Свои наборы настроек и обмен коротким кодом.","f.tray":"Трей и горячая клавиша","f.tray.d":"Ctrl+Alt+F10 переключает растяг прямо из трея.","f.rl":"Трекер рулетки","f.rl.d":"Статистика, которую вводишь вручную. В игру не лезет.","safe.kicker":"Сделано безопасно","safe.h2":"Ничего, что грозит баном","safe.text":"Bone Boost меняет только файл настроек игры и параметры пользователя Windows (HKCU). Не открывает и не трогает процесс игры, не инжектит, файлы игры не меняет — безопасно для EAC. Профиль драйвера и файл настроек меняются только при закрытой ROB RUN, и всё сохраняется в бэкап.","chip.eac":"<b>Безопасно для EAC</b> — без инъекций","chip.hkcu":"Только <b>HKCU</b> и файл настроек","chip.rev":"<b>Откатывается</b> — полные бэкапы","chip.svc":"Без фоновых служб","final.h2":"Настрой ROB RUN под себя","final.p":"Скачай один раз. Дальше обновляется сам с GitHub.","foot":"Не связано с ROB RUN и его разработчиками."},"uk":{"nav.features":"Можливості","nav.safety":"Безпека","nav.download":"Завантажити","hero.eyebrow":"Для ROB RUN · Windows 10/11","hero.h1a":"Bone Boost","hero.h1b":"прокачує ROB RUN","hero.sub":"Налаштування графіки, Windows і NVIDIA в одному вікні. Без інʼєкцій, безпечно для EAC, усе відкочується.","btn.download":"Завантажити для Windows","btn.all":"Усі версії","hero.meta":"Безкоштовно · 64-bit · російська / англійська / українська · без встановлення","app.boost":"Буст","app.boost.d":"Пресет лише позначає пункти. Усе пишеться по кнопці «Застосувати».","app.m.dash":"Головна","app.m.boost":"Буст","app.m.gfx":"Графіка","app.m.win":"Windows","app.m.nv":"NVIDIA","app.m.stretch":"Розтяг","app.m.rl":"Рулетка","app.m.set":"Налаштування","p.balance":"Баланс","p.balance.d":"Вимикає важкі ефекти, картинка близька до звичайної.","p.perf":"Швидкодія","p.perf.d":"Усі пункти «Графіки» плюс системні твіки заради FPS.","p.potato":"Картопля","p.potato.d":"Мінімум геометрії й навантаження для слабких ПК.","p.clear":"Скинути","p.clear.d":"Знімає всі позначки. Нічого не пишеться.","p.select":"Вибрати","p.clearb":"Скинути","feat.kicker":"Що вміє","feat.h2":"Усе в одному вікні","f.boost":"Буст","f.boost.d":"Пресети — «Баланс», «Швидкодія», «Картопля» — пишуть налаштування графіки у файл гри.","f.gfx":"Графіка і твіки","f.gfx.d":"Окремі перемикачі: SSR, трава, вода, LOD, текстури, анізотропія та інше.","f.win":"Windows","f.win.d":"План живлення, пріоритет фонових програм, стан HAGS і безпечні твіки HKCU.","f.nv":"NVIDIA","f.nv.d":"Пише профіль драйвера й плавний режим — ліміт FPS, низька затримка, V-Sync.","f.stretch":"Розтяг","f.stretch.d":"Ставить роздільність монітора й масштабування відеокартою, повернення за 15 секунд.","f.colour":"Колір","f.colour.d":"Насиченість і гама поверх екрана під час гри. Файли гри не змінюються.","f.profiles":"Профілі","f.profiles.d":"Власні набори налаштувань та обмін коротким кодом.","f.tray":"Трей і гаряча клавіша","f.tray.d":"Ctrl+Alt+F10 перемикає розтяг прямо з трею.","f.rl":"Трекер рулетки","f.rl.d":"Статистика, яку вводиш вручну. У гру не лізе.","safe.kicker":"Зроблено безпечно","safe.h2":"Нічого, що загрожує баном","safe.text":"Bone Boost змінює лише файл налаштувань гри та параметри користувача Windows (HKCU). Не відкриває й не чіпає процес гри, не інжектить, файли гри не змінює — безпечно для EAC. Профіль драйвера і файл налаштувань змінюються лише за закритої ROB RUN, і все зберігається в бекап.","chip.eac":"<b>Безпечно для EAC</b> — без інʼєкцій","chip.hkcu":"Лише <b>HKCU</b> і файл налаштувань","chip.rev":"<b>Відкочується</b> — повні бекапи","chip.svc":"Без фонових служб","final.h2":"Налаштуй ROB RUN під себе","final.p":"Завантаж один раз. Далі оновлюється сам із GitHub.","foot":"Не повʼязано з ROB RUN та його розробниками."}};
+const LANGS = ['ru','en','uk'];
+function setLang(code){
+  const d = L[code] || L.en;
+  document.documentElement.lang = code; var _s=document.getElementById('shot'); if(_s) _s.src='preview-'+code+'.jpg';
+  document.querySelectorAll('[data-i]').forEach(function(e){ e.innerHTML = d[e.getAttribute('data-i')] ?? ''; });
+  document.querySelectorAll('#langsw button').forEach(function(b){ b.classList.toggle('on', b.dataset.l === code); });
+  try { localStorage.setItem('lang', code); } catch(e){}
+}
+document.querySelectorAll('#langsw button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.l); }); });
+let saved; try { saved = localStorage.getItem('lang'); } catch(e){}
+const nav = (navigator.language||'en').slice(0,2);
+setLang(LANGS.includes(saved) ? saved : (LANGS.includes(nav) ? nav : 'en'));
+</script>
+</body>
+</html>
