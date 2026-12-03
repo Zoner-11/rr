@@ -18,8 +18,17 @@
   a { color:inherit; text-decoration:none; }
   .serif { font-family:"Playfair Display",Georgia,serif; }
   .wrap { max-width:1120px; margin:0 auto; padding:0 28px; }
-  .bg { position:fixed; inset:0; z-index:-2; background:radial-gradient(900px 500px at 50% -5%, rgba(255,255,255,.07), transparent 70%), #000; }
-  .stars { position:fixed; inset:0; z-index:-1; opacity:.5; background-image:radial-gradient(1px 1px at 20% 30%, #fff, transparent),radial-gradient(1px 1px at 70% 60%, #fff, transparent),radial-gradient(1px 1px at 40% 80%, #bbb, transparent),radial-gradient(1px 1px at 85% 25%, #fff, transparent),radial-gradient(1px 1px at 55% 15%, #999, transparent),radial-gradient(1px 1px at 10% 70%, #fff, transparent); background-size:600px 600px; }
+  .bg { position:fixed; inset:0; z-index:-3; background:
+        radial-gradient(1000px 540px at 50% -8%, rgba(255,255,255,.08), transparent 68%),
+        radial-gradient(760px 520px at 85% 12%, rgba(130,150,255,.05), transparent 70%),
+        radial-gradient(760px 520px at 12% 20%, rgba(255,160,120,.04), transparent 70%),
+        #000; }
+  .grid-bg { position:fixed; inset:0; z-index:-2; opacity:.4;
+        background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+        background-size:64px 64px; -webkit-mask-image:radial-gradient(900px 600px at 50% 8%, #000, transparent 75%); mask-image:radial-gradient(900px 600px at 50% 8%, #000, transparent 75%); }
+  .stars { position:fixed; inset:0; z-index:-1; opacity:.6; animation:drift 140s linear infinite;
+        background-image:radial-gradient(1.2px 1.2px at 20% 30%, #fff, transparent),radial-gradient(1px 1px at 70% 60%, #fff, transparent),radial-gradient(1px 1px at 40% 80%, #bbb, transparent),radial-gradient(1.4px 1.4px at 85% 25%, #fff, transparent),radial-gradient(1px 1px at 55% 15%, #999, transparent),radial-gradient(1px 1px at 10% 70%, #fff, transparent),radial-gradient(1px 1px at 33% 48%, #ddd, transparent),radial-gradient(1.2px 1.2px at 92% 72%, #fff, transparent); background-size:700px 700px; }
+  @keyframes drift { to { background-position:700px 700px; } }
   nav { position:sticky; top:0; z-index:40; backdrop-filter:blur(10px); background:rgba(0,0,0,.45); border-bottom:1px solid var(--line); }
   .nav { display:flex; align-items:center; justify-content:space-between; height:66px; gap:16px; }
   .brand { display:flex; align-items:center; gap:9px; font-weight:600; }
@@ -38,33 +47,76 @@
   h1 i { font-style:italic; color:#cfcfcf; }
   .sub { max-width:600px; margin:22px auto 32px; color:#c3c3c8; font-size:18px; }
   .cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-  .btn { display:inline-flex; align-items:center; gap:8px; height:52px; padding:0 28px; border-radius:999px; font-weight:600; font-size:15.5px; transition:transform .12s, background .15s, box-shadow .15s; }
+  .btn { display:inline-flex; align-items:center; gap:8px; height:52px; padding:0 28px; border-radius:999px; font-weight:600; font-size:15.5px; transition:transform .12s, background .15s, box-shadow .15s; cursor:pointer; border:0; }
   .btn:active { transform:scale(.98); }
   .btn.primary { background:#fff; color:#000; }
   .btn.primary:hover { box-shadow:0 10px 30px rgba(255,255,255,.18); }
-  .btn.ghost { border:1px solid var(--line); }
+  .btn.ghost { border:1px solid var(--line); color:#fff; background:transparent; }
   .btn.ghost:hover { background:rgba(255,255,255,.07); }
   .meta { margin-top:18px; color:var(--muted); font-size:13.5px; }
-  .showcase { position:relative; margin:56px auto 0; max-width:1000px; }
-  .showcase::before { content:""; position:absolute; inset:-40px -10px 30px; z-index:-1; background:radial-gradient(60% 50% at 50% 40%, rgba(255,255,255,.08), transparent 70%); filter:blur(10px); }
-  .win { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#070708; box-shadow:0 40px 120px rgba(0,0,0,.7); text-align:left; }
-  .win .tb { display:flex; align-items:center; height:38px; padding:0 14px; background:#0b0b0d; border-bottom:1px solid var(--line); gap:7px; }
+
+  /* ---------- interactive demo window ---------- */
+  .showcase { position:relative; margin:54px auto 0; max-width:1000px; }
+  .showcase::before { content:""; position:absolute; inset:-46px -10px 26px; z-index:-1; background:radial-gradient(60% 50% at 50% 38%, rgba(255,255,255,.1), transparent 70%); filter:blur(14px); }
+  .demohint { margin:14px 0 0; text-align:center; color:var(--muted); font-size:13px; }
+
+  .app { --a-bg:#f3f3f6; --a-panel:#fff; --a-side:#ebebee; --a-line:#e4e4e8; --a-text:#15151a; --a-muted:#6c6c75; --a-raised:#f0f0f3; --a-acc:#121214; --a-acc-t:#fff; --a-on:#121214;
+    border-radius:16px; overflow:hidden; background:var(--a-bg); color:var(--a-text); text-align:left; box-shadow:0 50px 130px rgba(0,0,0,.65); border:1px solid rgba(255,255,255,.08); transition:background .25s, color .25s; font-size:14px; }
+  .app.dark { --a-bg:#0b0b0d; --a-panel:#141416; --a-side:#0e0e10; --a-line:#262629; --a-text:#f1f1f3; --a-muted:#8c8c93; --a-raised:#1b1b1e; --a-acc:#fff; --a-acc-t:#000; --a-on:#fff; }
+  .app .tb { display:flex; align-items:center; height:40px; padding:0 14px; background:var(--a-side); border-bottom:1px solid var(--a-line); gap:8px; }
+  .app .dots { display:flex; gap:7px; }
   .dot { width:11px; height:11px; border-radius:50%; } .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
-  .tb b { flex:1; text-align:center; font:500 12px/1 "Inter"; color:var(--muted); margin-right:40px; }
-  .win .body { display:grid; grid-template-columns:184px 1fr; min-height:308px; }
-  .sb { background:#0a0a0c; border-right:1px solid var(--line); padding:16px 12px; }
-  .sb .bb { display:flex; align-items:center; gap:8px; padding:4px 8px 16px; font-weight:600; font-size:14px; }
-  .sb .bb pre { font:700 2.6px/2.6px ui-monospace,monospace; }
-  .sb a { display:flex; align-items:center; gap:10px; height:34px; padding:0 10px; border-radius:9px; color:#b9b9bf; font-size:13.5px; }
-  .sb a.on { background:#17171a; color:#fff; }
-  .sb a .ic { width:14px; height:14px; border:1.5px solid currentColor; border-radius:4px; opacity:.6; }
-  .pane { padding:22px 24px; }
-  .pane h3 { font:600 20px/1 "Inter"; margin-bottom:4px; }
-  .pane .d { color:var(--muted); font-size:13px; margin-bottom:18px; }
+  .tb .ttl { flex:1; text-align:center; font:600 12.5px/1 "Inter"; color:var(--a-muted); margin-right:40px; }
+  .themebtn { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:8px; border:1px solid var(--a-line); background:var(--a-panel); color:var(--a-text); cursor:pointer; }
+  .themebtn svg { width:15px; height:15px; }
+  .app .body { display:grid; grid-template-columns:196px 1fr; min-height:430px; }
+  .side { background:var(--a-side); border-right:1px solid var(--a-line); padding:12px 10px; }
+  .side .bb { display:flex; align-items:center; gap:8px; padding:4px 8px 12px; font-weight:600; font-size:14px; }
+  .side .bb pre { font:700 2.6px/2.6px ui-monospace,monospace; }
+  .mitem { display:flex; align-items:center; gap:10px; height:33px; padding:0 10px; border-radius:9px; color:var(--a-muted); font-size:13px; cursor:pointer; border:0; width:100%; text-align:left; background:transparent; }
+  .mitem:hover { background:var(--a-raised); color:var(--a-text); }
+  .mitem.on { background:var(--a-panel); color:var(--a-text); box-shadow:0 1px 2px rgba(0,0,0,.06); font-weight:500; }
+  .app.dark .mitem.on { background:#232327; }
+  .mitem svg { width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  .pane { padding:22px 24px; display:none; }
+  .pane.on { display:block; }
+  .pane h3 { font:600 20px/1.1 "Inter"; margin-bottom:4px; color:var(--a-text); }
+  .pane .pd { color:var(--a-muted); font-size:13px; margin-bottom:18px; }
   .pcards { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .pc { border:1px solid var(--line); border-radius:13px; padding:16px; background:var(--card); }
-  .pc b { font-size:15px; } .pc p { color:var(--muted); font-size:12.5px; margin:6px 0 14px; }
-  .pc span { display:inline-block; padding:7px 16px; border-radius:999px; background:#fff; color:#000; font-size:12.5px; font-weight:600; }
+  .pc { border:1px solid var(--a-line); border-radius:13px; padding:15px; background:var(--a-panel); transition:border-color .15s; }
+  .pc.sel { border-color:var(--a-on); box-shadow:0 0 0 1px var(--a-on) inset; }
+  .pc b { font-size:15px; } .pc p { color:var(--a-muted); font-size:12px; margin:6px 0 12px; }
+  .pcbtn { padding:7px 16px; border-radius:999px; border:1px solid var(--a-line); background:transparent; color:var(--a-text); font:600 12.5px "Inter"; cursor:pointer; }
+  .pc.sel .pcbtn { background:var(--a-acc); color:var(--a-acc-t); border-color:var(--a-acc); }
+  .barrow { display:flex; align-items:center; gap:12px; margin-top:18px; }
+  .applybtn { padding:9px 22px; border-radius:999px; border:0; background:var(--a-acc); color:var(--a-acc-t); font:600 13px "Inter"; cursor:pointer; }
+  .status { color:var(--a-muted); font-size:12.5px; }
+  .rows { display:flex; flex-direction:column; gap:2px; }
+  .row { display:flex; align-items:center; justify-content:space-between; padding:11px 4px; border-bottom:1px solid var(--a-line); }
+  .row:last-child { border-bottom:0; }
+  .row .lbl { font-size:13.5px; }
+  .tog { position:relative; width:40px; height:23px; border-radius:999px; background:var(--a-raised); border:1px solid var(--a-line); cursor:pointer; flex:none; transition:background .15s; }
+  .tog::after { content:""; position:absolute; top:2px; left:2px; width:17px; height:17px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.3); transition:left .16s; }
+  .tog.on { background:var(--a-on); border-color:var(--a-on); }
+  .tog.on::after { left:19px; }
+  .app.dark .tog::after { background:#ddd; } .app.dark .tog.on::after { background:#111; }
+  .seg { display:inline-flex; gap:4px; padding:3px; border-radius:999px; background:var(--a-raised); border:1px solid var(--a-line); }
+  .seg button { height:28px; padding:0 14px; border:0; border-radius:999px; background:transparent; color:var(--a-muted); font:500 12.5px "Inter"; cursor:pointer; }
+  .seg button.on { background:var(--a-panel); color:var(--a-text); box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .app.dark .seg button.on { background:#2a2a2e; }
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .tile { border:1px solid var(--a-line); border-radius:13px; padding:15px; background:var(--a-panel); }
+  .tile .t1 { color:var(--a-muted); font-size:12px; } .tile .t2 { font-size:15px; font-weight:600; margin-top:5px; }
+  .list { display:flex; flex-direction:column; gap:10px; }
+  .list .li { border:1px solid var(--a-line); border-radius:11px; padding:13px 15px; background:var(--a-panel); font-size:13px; color:var(--a-text); }
+  .rlwrap { display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start; }
+  .board { display:grid; grid-template-columns:repeat(6,30px); gap:4px; }
+  .num { width:30px; height:30px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; color:#fff; cursor:pointer; }
+  .num.red{background:#c23b3b}.num.blk{background:#2b2b2f}.num.grn{background:#2f8f4e}
+  .num.hot{outline:2px solid var(--a-on); outline-offset:1px;}
+  .likely { border:1px solid var(--a-line); border-radius:13px; padding:15px; background:var(--a-panel); min-width:150px; }
+  .likely .big { font-size:17px; font-weight:600; margin-top:6px; } .likely .big.red{color:#c23b3b} .likely .big.blk{color:var(--a-text)}
+
   section { padding:88px 0; }
   .kicker { text-align:center; color:var(--muted); font-size:13px; letter-spacing:.16em; text-transform:uppercase; }
   .h2 { text-align:center; font-size:46px; font-weight:500; margin:14px 0 48px; letter-spacing:-.01em; }
@@ -78,11 +130,41 @@
   .chip { padding:9px 16px; border:1px solid var(--line); border-radius:999px; font-size:13.5px; color:#dadada; } .chip b { color:#fff; }
   .final { text-align:center; } .final h2 { font-size:54px; font-weight:500; } .final p { color:var(--muted); margin:16px 0 30px; }
   footer { border-top:1px solid var(--line); padding:34px 0 60px; text-align:center; color:var(--muted); font-size:13px; } footer a:hover { color:#fff; }
-  @media (max-width:820px){ .links{display:none;} h1{font-size:46px;} .h2{font-size:34px;} .final h2{font-size:38px;} .grid{grid-template-columns:1fr;} .win .body{grid-template-columns:1fr;} .sb{display:none;} .pcards{grid-template-columns:1fr;} }
-.shot{display:block;width:100%;max-width:820px;margin:0 auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 40px 120px rgba(0,0,0,.7);}</style>
+  .tb .ttl.tl { text-align:left; margin:0; flex:1; }
+  .sidefoot { margin-top:14px; padding-top:12px; border-top:1px solid var(--a-line); }
+  .sf-title { display:block; font-size:12px; font-weight:600; color:var(--a-text); }
+  .sf-text { display:block; font-size:10.5px; line-height:1.45; color:var(--a-muted); margin:5px 0 10px; }
+  .sf-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .sf-langs { display:flex; gap:5px; }
+  .sf-langs button { border:1px solid var(--a-line); background:var(--a-raised); border-radius:7px; padding:3px 7px; font-size:11px; color:var(--a-muted); cursor:pointer; line-height:1.2; }
+  .sf-langs button.on { background:var(--a-panel); color:var(--a-text); box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .app.dark .sf-langs button.on { background:#2a2a2e; }
+  .sf-ver { margin-top:10px; font-size:10.5px; color:var(--a-muted); }
+  .stats4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
+  .scard { border:1px solid var(--a-line); border-radius:12px; padding:13px; background:var(--a-panel); }
+  .st-h { display:flex; align-items:center; gap:6px; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--a-muted); }
+  .st-v { font-size:14px; font-weight:600; margin-top:8px; }
+  .st-s { font-size:11px; color:var(--a-muted); margin-top:3px; }
+  .gdot { width:7px; height:7px; border-radius:50%; background:#2f8f4e; flex:none; }
+  .split2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .pcard { border:1px solid var(--a-line); border-radius:12px; padding:15px; background:var(--a-panel); }
+  .ph { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--a-muted); margin-bottom:12px; }
+  .pcard .pd { font-size:11.5px; margin-bottom:12px; }
+  .prow { display:flex; justify-content:space-between; gap:14px; padding:6px 0; font-size:11.5px; }
+  .prow .pk { color:var(--a-muted); flex:none; } .prow .pv { color:var(--a-text); text-align:right; word-break:break-all; }
+  .selbox { border:1px solid var(--a-line); border-radius:9px; padding:9px 12px; font-size:12.5px; background:var(--a-raised); display:flex; justify-content:space-between; align-items:center; }
+  .selbox::after { content:"\25BE"; color:var(--a-muted); }
+  .hrow { display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--a-line); font-size:11.5px; }
+  .hrow .ht { color:var(--a-muted); flex:none; } .hrow .hn { flex:1; color:var(--a-text); } .hrow .hbadge { font-size:10px; color:#2f8f4e; border:1px solid currentColor; border-radius:999px; padding:2px 8px; flex:none; }
+  .dock { display:flex; align-items:center; gap:10px; padding:12px 24px; border-top:1px solid var(--a-line); background:var(--a-side); }
+  .dock .selc { flex:1; font-size:12px; color:var(--a-muted); }
+  .dbtn { height:34px; padding:0 18px; border-radius:9px; border:1px solid var(--a-line); background:var(--a-panel); color:var(--a-text); font:600 12.5px "Inter"; cursor:pointer; }
+  .dbtn:not(.ghost) { background:var(--a-acc); color:var(--a-acc-t); border-color:var(--a-acc); }
+  @media (max-width:820px){ .links{display:none;} h1{font-size:46px;} .h2{font-size:34px;} .final h2{font-size:38px;} .grid{grid-template-columns:1fr;} .app .body{grid-template-columns:1fr;} .side{display:none;} .pcards,.tiles,.stats4,.split2{grid-template-columns:1fr;} }
+</style>
 </head>
 <body>
-<div class="bg"></div><div class="stars"></div>
+<div class="bg"></div><div class="grid-bg"></div><div class="stars"></div>
 
 <nav><div class="wrap nav">
   <div class="brand"><pre aria-hidden="true">               ......
@@ -122,7 +204,179 @@
     <a class="btn ghost" href="https://github.com/Zoner-11/robrun_booster/releases/latest"><span data-i="btn.all"></span></a>
   </div>
   <p class="meta"><span data-i="hero.meta"></span></p>
-  <div class="showcase"><img id="shot" class="shot" alt="Bone Boost" width="800" height="500" src="preview-en.jpg"></div>
+
+  <div class="showcase">
+    <div class="app" id="app">
+      <div class="tb">
+        <div class="ttl tl" data-i="win.title"></div>
+        <div class="dots"><span class="dot y"></span><span class="dot g"></span><span class="dot r"></span></div>
+      </div>
+      <div class="body">
+        <div class="side">
+          <div class="bb"><pre aria-hidden="true">               ......
+          .+#@@@@@@@@@@#+.
+       .*@@@@@@@@@@@@@@@@@#*:.
+      *@@@@@@@@@@@@@@@@@@@#+..:
+    :@@@@@@@@@@@@+.:***@@@@:.....
+   +@@@@@@@@@@@#.   .*+#@@@+  .:+.
+  :###########@:    :..*@*+#+  .++:+:
+ :########+:.:@*      :*#**##..+##++*
+ ********:    :@*.  :*#@#####@#++++::.
+:********.     :#*++@@@@@@@@#::++**+**+
++********+      *++#@***##*+:*+:    +:
++*++++++++     +*+#*:::+++**..      .
+++++++++++   :#+:+:   .*+*:
+:+++++++::. .@:                    ::
+ ::::::::::.+: .     .           .+++
+  ::::::.:++*. ++.  :*:           :*+*.
+   .:.....:+:.  :****#@.       .::++:+***:
+     ..... ..     *#*##@+  ..+#***++*@#@@#
+        .          :####@#++*:::***#######.
+                    :@#####****##########*:
+                     ::::+*#**********+.</pre>Bone Boost</div>
+          <button class="mitem on" data-tab="dash"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="4" rx="1"/><rect x="14" y="10" width="7" height="11" rx="1"/><rect x="3" y="13" width="7" height="8" rx="1"/></svg><span data-i="m.dash"></span></button>
+          <button class="mitem" data-tab="max"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span data-i="m.max"></span></button>
+          <button class="mitem" data-tab="gfx"><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span data-i="m.gfx"></span></button>
+          <button class="mitem" data-tab="tw"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg><span data-i="m.tw"></span></button>
+          <button class="mitem" data-tab="win"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg><span data-i="m.win"></span></button>
+          <button class="mitem" data-tab="nv"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span data-i="m.nv"></span></button>
+          <button class="mitem" data-tab="potato"><svg viewBox="0 0 24 24"><path d="M8 4c4-2 9 0 11 5s0 10-5 11-10-1-11-5 1-9 5-11z"/><path d="M9 9h.01M14 8h.01M15 13h.01M10 15h.01"/></svg><span data-i="m.potato"></span></button>
+          <button class="mitem" data-tab="stretch"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="14" rx="1"/><path d="M2 12h3M3.5 10 2 12l1.5 2M22 12h-3M20.5 10 22 12l-1.5 2"/></svg><span data-i="m.stretch"></span></button>
+          <button class="mitem" data-tab="diag"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-i="m.diag"></span></button>
+          <button class="mitem" data-tab="rl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg><span data-i="m.rl"></span></button>
+          <button class="mitem" data-tab="wiki"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span data-i="m.wiki"></span></button>
+          <button class="mitem" data-tab="guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i="m.guide"></span></button>
+          <button class="mitem" data-tab="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i="m.set"></span></button>
+          <div class="sidefoot">
+            <b class="sf-title" data-i="side.title"></b>
+            <span class="sf-text" data-i="side.text"></span>
+            <div class="sf-row">
+              <div class="sf-langs" id="sfLangs"><button data-l="ru">ru_ru</button><button data-l="en">🇺🇸</button><button data-l="uk">🇺🇦</button></div>
+              <button class="themebtn" id="themebtn" title="theme"></button>
+            </div>
+            <div class="sf-ver">v1.1.1</div>
+          </div>
+        </div>
+        <div class="panes">
+          <div class="pane on" data-pane="dash">
+            <h3 data-i="dash.h"></h3>
+            <div class="stats4">
+              <div class="scard"><div class="st-h"><span class="gdot"></span><span data-i="st.game"></span></div><div class="st-v" data-i="dv.game"></div></div>
+              <div class="scard"><div class="st-h" data-i="st.gpu"></div><div class="st-v" data-i="dv.gpu"></div><div class="st-s" data-i="dv.gpu2"></div></div>
+              <div class="scard"><div class="st-h" data-i="st.ram"></div><div class="st-v" data-i="dv.ram"></div><div class="st-s" data-i="dv.ram2"></div></div>
+              <div class="scard"><div class="st-h" data-i="st.backups"></div><div class="st-v" data-i="dv.bk"></div><div class="st-s" data-i="dv.bk2"></div></div>
+            </div>
+            <div class="split2">
+              <div class="pcard">
+                <div class="ph" data-i="dash.paths"></div>
+                <div class="prow"><span class="pk" data-i="path.settings"></span><span class="pv" data-i="pv.settings"></span></div>
+                <div class="prow"><span class="pk" data-i="path.exe"></span><span class="pv" data-i="pv.exe"></span></div>
+                <div class="prow"><span class="pk" data-i="path.backup"></span><span class="pv" data-i="pv.backup"></span></div>
+              </div>
+              <div class="pcard">
+                <div class="ph" data-i="acc.title"></div>
+                <p class="pd" data-i="acc.text"></p>
+                <div class="selbox"><span data-i="acc.opt"></span></div>
+              </div>
+            </div>
+            <div class="split2" style="margin-top:12px">
+              <div class="pcard">
+                <div class="ph" data-i="hist.title"></div>
+                <p class="pd" data-i="hist.text"></p>
+                <div class="hrow"><span class="ht" data-i="hd.1"></span><span class="hn" data-i="hist.1"></span><span class="hbadge" data-i="hist.live"></span></div>
+                <div class="hrow"><span class="ht" data-i="hd.2"></span><span class="hn" data-i="hist.1"></span><span class="hbadge" data-i="hist.live"></span></div>
+                <div class="hrow"><span class="ht" data-i="hd.3"></span><span class="hn" data-i="hist.2"></span><span class="hbadge" data-i="hist.live"></span></div>
+              </div>
+              <div class="pcard">
+                <div class="ph" data-i="dash.rb.title"></div>
+                <p class="pd" data-i="dash.rb.text"></p>
+                <div class="selbox"><span data-i="hd.1"></span></div>
+                <p class="pd" style="margin-top:8px" data-i="dash.rb.hint"></p>
+              </div>
+            </div>
+          </div>
+          <div class="pane" data-pane="max">
+            <h3 data-i="max.h"></h3><p class="pd" data-i="max.d"></p>
+            <div class="pcards">
+              <div class="pc" data-preset="p.balance"><b data-i="p.balance"></b><p data-i="p.balance.d"></p><button class="pcbtn" data-i="p.select"></button></div>
+              <div class="pc" data-preset="p.perf"><b data-i="p.perf"></b><p data-i="p.perf.d"></p><button class="pcbtn" data-i="p.select"></button></div>
+              <div class="pc" data-preset="p.potato"><b data-i="p.potato"></b><p data-i="p.potato.d"></p><button class="pcbtn" data-i="p.select"></button></div>
+              <div class="pc" data-preset="p.clear"><b data-i="p.clear"></b><p data-i="p.clear.d"></p><button class="pcbtn" data-i="p.select"></button></div>
+            </div>
+            <div class="barrow"><button class="applybtn" id="boostApply" data-i="ui.apply"></button><span class="status" id="boostStatus"></span></div>
+          </div>
+          <div class="pane" data-pane="gfx">
+            <h3 data-i="gfx.h"></h3><p class="pd" data-i="gfx.d"></p>
+            <div class="rows"><div class="row"><span class="lbl" data-i="g.ssr"></span><button class="tog on" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="g.grass"></span><button class="tog" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="g.water"></span><button class="tog on" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="g.shadows"></span><button class="tog" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="g.lod"></span><button class="tog on" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="g.tex"></span><button class="tog on" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="g.aniso"></span><button class="tog" aria-label="toggle"></button></div></div>
+          </div>
+          <div class="pane" data-pane="tw">
+            <h3 data-i="tw.h"></h3><p class="pd" data-i="tw.d"></p>
+            <div class="rows"><div class="row"><span class="lbl" data-i="tw.fps"></span><button class="tog on" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="tw.vig"></span><button class="tog on" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="tw.mblur"></span><button class="tog on" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="tw.chroma"></span><button class="tog" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="tw.cross"></span><button class="tog" aria-label="toggle"></button></div></div>
+          </div>
+          <div class="pane" data-pane="win">
+            <h3 data-i="win.h"></h3><p class="pd" data-i="win.d"></p>
+            <div class="rows"><div class="row"><span class="lbl" data-i="w.power"></span><button class="tog on" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="w.bg"></span><button class="tog on" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="w.hags"></span><button class="tog" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="w.mouse"></span><button class="tog on" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="w.sticky"></span><button class="tog on" aria-label="toggle"></button></div></div>
+          </div>
+          <div class="pane" data-pane="nv">
+            <h3 data-i="nv.h"></h3><p class="pd" data-i="nv.d"></p>
+            <div class="rows">
+              <div class="row"><span class="lbl" data-i="n.cap"></span><div class="seg" data-seg="cap"><button>60</button><button class="on">144</button><button>240</button></div></div>
+              <div class="row"><span class="lbl" data-i="n.lowlat"></span><button class="tog on" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="n.vsync"></span><button class="tog" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="n.smooth"></span><button class="tog on" aria-label="toggle"></button></div>
+            </div>
+          </div>
+          <div class="pane" data-pane="potato">
+            <h3 data-i="pt.h"></h3><p class="pd" data-i="pt.d"></p>
+            <div class="rows">
+              <div class="row"><span class="lbl" data-i="pt.scale"></span><div class="seg" data-seg="scale"><button class="on">50%</button><button>75%</button><button>100%</button></div></div>
+              <div class="row"><span class="lbl" data-i="pt.shadows"></span><button class="tog on" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="pt.fx"></span><button class="tog on" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="pt.draw"></span><button class="tog on" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="pt.tex"></span><button class="tog on" aria-label="toggle"></button></div>
+            </div>
+          </div>
+          <div class="pane" data-pane="stretch">
+            <h3 data-i="st.h"></h3><p class="pd" data-i="st.d"></p>
+            <div class="rows">
+              <div class="row"><span class="lbl" data-i="st.res"></span><div class="seg" data-seg="res"><button>1280×1024</button><button class="on">1440×1080</button><button>1920×1080</button></div></div>
+              <div class="row"><span class="lbl" data-i="st.scale"></span><button class="tog on" aria-label="toggle"></button></div>
+            </div>
+            <div class="barrow"><button class="applybtn" data-i="ui.apply"></button><span class="status" data-i="st.note"></span></div>
+          </div>
+          <div class="pane" data-pane="diag">
+            <h3 data-i="dg.h"></h3><p class="pd" data-i="dg.d"></p>
+            <div class="tiles">
+              <div class="tile"><div class="t1" data-i="dg.cpu"></div><div class="t2" data-i="dg.cpu.v"></div></div>
+              <div class="tile"><div class="t1" data-i="dg.gpu"></div><div class="t2" data-i="dg.gpu.v"></div></div>
+              <div class="tile"><div class="t1" data-i="dg.ram"></div><div class="t2" data-i="dg.ram.v"></div></div>
+              <div class="tile"><div class="t1" data-i="dg.verdict"></div><div class="t2" data-i="dg.verdict.v"></div></div>
+            </div>
+          </div>
+          <div class="pane" data-pane="rl">
+            <h3 data-i="rl.h"></h3><p class="pd" data-i="rl.d"></p>
+            <div class="rlwrap">
+              <div class="board" id="rlboard"></div>
+              <div class="likely"><div class="t1" style="color:var(--a-muted);font-size:12px" data-i="rl.likely"></div><div class="big blk" id="rlguess" data-i="rl.black"></div><p class="pd" style="margin-top:12px;font-size:11.5px" data-i="rl.note"></p></div>
+            </div>
+          </div>
+          <div class="pane" data-pane="wiki">
+            <h3 data-i="wk.h"></h3><p class="pd" data-i="wk.d"></p>
+            <div class="list"><div class="li" data-i="wk.1"></div><div class="li" data-i="wk.2"></div><div class="li" data-i="wk.3"></div></div>
+          </div>
+          <div class="pane" data-pane="guide">
+            <h3 data-i="gd.h"></h3><p class="pd" data-i="gd.d"></p>
+            <div class="list"><div class="li" data-i="gd.1"></div><div class="li" data-i="gd.2"></div><div class="li" data-i="gd.3"></div></div>
+          </div>
+          <div class="pane" data-pane="set">
+            <h3 data-i="set.h"></h3><p class="pd" data-i="set.d"></p>
+            <div class="rows">
+              <div class="row"><span class="lbl" data-i="s.theme"></span><div class="seg" id="setTheme"><button data-th="light" class="on" data-i="s.theme.light"></button><button data-th="dark" data-i="s.theme.dark"></button></div></div>
+              <div class="row"><span class="lbl" data-i="s.admin"></span><button class="tog" aria-label="toggle"></button></div><div class="row"><span class="lbl" data-i="s.console"></span><button class="tog" aria-label="toggle"></button></div>
+              <div class="row"><span class="lbl" data-i="s.side"></span><div class="seg" data-seg="side"><button data-i="s.left"></button><button class="on" data-i="s.right"></button></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dock"><span class="selc" data-i="sel.count0"></span><button class="dbtn ghost" data-i="btn.dry"></button><button class="dbtn ghost" data-i="btn.rollback"></button><button class="dbtn" data-i="btn.apply"></button></div>
+    </div>
+    <p class="demohint" data-i="demo.hint"></p>
+  </div>
 </div></header>
 
 <section id="features"><div class="wrap">
@@ -159,19 +413,82 @@
 <footer><div class="wrap"><a href="https://github.com/Zoner-11/robrun_booster">Zoner-11/robrun_booster</a> · <span data-i="foot"></span></div></footer>
 
 <script>
-const L = {"en":{"nav.features":"Features","nav.safety":"Safety","nav.download":"Download","hero.eyebrow":"For ROB RUN · Windows 10/11","hero.h1a":"Bone Boost","hero.h1b":"raises ROB RUN","hero.sub":"Graphics, Windows and NVIDIA settings in one app. No injection, EAC-safe, and every change is reversible.","btn.download":"Download for Windows","btn.all":"All versions","hero.meta":"Free · 64-bit · Russian / English / Ukrainian · no installation","app.boost":"Boost","app.boost.d":"Presets only tick the items. Everything applies on “Apply”.","app.m.dash":"Dashboard","app.m.boost":"Boost","app.m.gfx":"Graphics","app.m.win":"Windows","app.m.nv":"NVIDIA","app.m.stretch":"Stretch","app.m.rl":"Roulette","app.m.set":"Settings","p.balance":"Balance","p.balance.d":"Turns off heavy effects, keeps the picture close to default.","p.perf":"Performance","p.perf.d":"All Graphics items plus system tweaks for more FPS.","p.potato":"Potato","p.potato.d":"Lowest geometry and load for the weakest machines.","p.clear":"Clear","p.clear.d":"Removes every tick. Nothing is written.","p.select":"Select","p.clearb":"Clear","feat.kicker":"What it does","feat.h2":"Everything in one window","f.boost":"Boost","f.boost.d":"Presets — Balance, Performance, Potato — that write graphics settings into the game file.","f.gfx":"Graphics & Tweaks","f.gfx.d":"Individual switches: SSR, grass, water, LOD, textures, anisotropy and more.","f.win":"Windows","f.win.d":"Power plan, lower background programs while playing, HAGS state and safe HKCU tweaks.","f.nv":"NVIDIA","f.nv.d":"Writes a driver profile and a smooth mode — FPS cap, low latency, V-Sync.","f.stretch":"Stretch","f.stretch.d":"Sets the monitor resolution and GPU scaling, with a 15-second revert.","f.colour":"Colour","f.colour.d":"Saturation and gamma over the screen while you play. Game files stay untouched.","f.profiles":"Profiles","f.profiles.d":"Save your own setting sets and share them by a short code.","f.tray":"Tray & hotkey","f.tray.d":"Ctrl+Alt+F10 toggles stretch, right from the tray.","f.rl":"Roulette tracker","f.rl.d":"A statistics tool you fill in by hand. It never reads the game.","safe.kicker":"Built to be safe","safe.h2":"Nothing that risks a ban","safe.text":"Bone Boost changes only the game's settings file and your Windows user settings (HKCU). It never opens or touches the game process, never injects and never changes game files — so it is safe for EAC. The driver profile and the settings file are changed only while ROB RUN is closed, and everything is backed up first.","chip.eac":"<b>EAC-safe</b> — never injects","chip.hkcu":"Only <b>HKCU</b> and the settings file","chip.rev":"<b>Reversible</b> — full backups","chip.svc":"No background services","final.h2":"Make ROB RUN yours","final.p":"Download once. It updates itself from GitHub.","foot":"Not affiliated with ROB RUN or its developers."},"ru":{"nav.features":"Возможности","nav.safety":"Безопасность","nav.download":"Скачать","hero.eyebrow":"Для ROB RUN · Windows 10/11","hero.h1a":"Bone Boost","hero.h1b":"прокачивает ROB RUN","hero.sub":"Настройки графики, Windows и NVIDIA в одном окне. Без инъекций, безопасно для EAC, всё откатывается.","btn.download":"Скачать для Windows","btn.all":"Все версии","hero.meta":"Бесплатно · 64-bit · русский / английский / украинский · без установки","app.boost":"Буст","app.boost.d":"Пресет только отмечает пункты. Всё пишется по кнопке «Применить».","app.m.dash":"Главная","app.m.boost":"Буст","app.m.gfx":"Графика","app.m.win":"Windows","app.m.nv":"NVIDIA","app.m.stretch":"Растяг","app.m.rl":"Рулетка","app.m.set":"Настройки","p.balance":"Баланс","p.balance.d":"Выключает тяжёлые эффекты, картинка близка к обычной.","p.perf":"Быстродействие","p.perf.d":"Все пункты «Графики» плюс системные твики ради FPS.","p.potato":"Картошка","p.potato.d":"Минимум геометрии и нагрузки для слабых ПК.","p.clear":"Сбросить","p.clear.d":"Снимает все отметки. Ничего не пишется.","p.select":"Выбрать","p.clearb":"Сбросить","feat.kicker":"Что умеет","feat.h2":"Всё в одном окне","f.boost":"Буст","f.boost.d":"Пресеты — «Баланс», «Быстродействие», «Картошка» — пишут настройки графики в файл игры.","f.gfx":"Графика и твики","f.gfx.d":"Отдельные переключатели: SSR, трава, вода, LOD, текстуры, анизотропия и другое.","f.win":"Windows","f.win.d":"План электропитания, приоритет фоновых программ, состояние HAGS и безопасные твики HKCU.","f.nv":"NVIDIA","f.nv.d":"Пишет профиль драйвера и плавный режим — лимит FPS, низкая задержка, V-Sync.","f.stretch":"Растяг","f.stretch.d":"Ставит разрешение монитора и масштабирование видеокартой, возврат за 15 секунд.","f.colour":"Цвет","f.colour.d":"Насыщенность и гамма поверх экрана во время игры. Файлы игры не меняются.","f.profiles":"Профили","f.profiles.d":"Свои наборы настроек и обмен коротким кодом.","f.tray":"Трей и горячая клавиша","f.tray.d":"Ctrl+Alt+F10 переключает растяг прямо из трея.","f.rl":"Трекер рулетки","f.rl.d":"Статистика, которую вводишь вручную. В игру не лезет.","safe.kicker":"Сделано безопасно","safe.h2":"Ничего, что грозит баном","safe.text":"Bone Boost меняет только файл настроек игры и параметры пользователя Windows (HKCU). Не открывает и не трогает процесс игры, не инжектит, файлы игры не меняет — безопасно для EAC. Профиль драйвера и файл настроек меняются только при закрытой ROB RUN, и всё сохраняется в бэкап.","chip.eac":"<b>Безопасно для EAC</b> — без инъекций","chip.hkcu":"Только <b>HKCU</b> и файл настроек","chip.rev":"<b>Откатывается</b> — полные бэкапы","chip.svc":"Без фоновых служб","final.h2":"Настрой ROB RUN под себя","final.p":"Скачай один раз. Дальше обновляется сам с GitHub.","foot":"Не связано с ROB RUN и его разработчиками."},"uk":{"nav.features":"Можливості","nav.safety":"Безпека","nav.download":"Завантажити","hero.eyebrow":"Для ROB RUN · Windows 10/11","hero.h1a":"Bone Boost","hero.h1b":"прокачує ROB RUN","hero.sub":"Налаштування графіки, Windows і NVIDIA в одному вікні. Без інʼєкцій, безпечно для EAC, усе відкочується.","btn.download":"Завантажити для Windows","btn.all":"Усі версії","hero.meta":"Безкоштовно · 64-bit · російська / англійська / українська · без встановлення","app.boost":"Буст","app.boost.d":"Пресет лише позначає пункти. Усе пишеться по кнопці «Застосувати».","app.m.dash":"Головна","app.m.boost":"Буст","app.m.gfx":"Графіка","app.m.win":"Windows","app.m.nv":"NVIDIA","app.m.stretch":"Розтяг","app.m.rl":"Рулетка","app.m.set":"Налаштування","p.balance":"Баланс","p.balance.d":"Вимикає важкі ефекти, картинка близька до звичайної.","p.perf":"Швидкодія","p.perf.d":"Усі пункти «Графіки» плюс системні твіки заради FPS.","p.potato":"Картопля","p.potato.d":"Мінімум геометрії й навантаження для слабких ПК.","p.clear":"Скинути","p.clear.d":"Знімає всі позначки. Нічого не пишеться.","p.select":"Вибрати","p.clearb":"Скинути","feat.kicker":"Що вміє","feat.h2":"Усе в одному вікні","f.boost":"Буст","f.boost.d":"Пресети — «Баланс», «Швидкодія», «Картопля» — пишуть налаштування графіки у файл гри.","f.gfx":"Графіка і твіки","f.gfx.d":"Окремі перемикачі: SSR, трава, вода, LOD, текстури, анізотропія та інше.","f.win":"Windows","f.win.d":"План живлення, пріоритет фонових програм, стан HAGS і безпечні твіки HKCU.","f.nv":"NVIDIA","f.nv.d":"Пише профіль драйвера й плавний режим — ліміт FPS, низька затримка, V-Sync.","f.stretch":"Розтяг","f.stretch.d":"Ставить роздільність монітора й масштабування відеокартою, повернення за 15 секунд.","f.colour":"Колір","f.colour.d":"Насиченість і гама поверх екрана під час гри. Файли гри не змінюються.","f.profiles":"Профілі","f.profiles.d":"Власні набори налаштувань та обмін коротким кодом.","f.tray":"Трей і гаряча клавіша","f.tray.d":"Ctrl+Alt+F10 перемикає розтяг прямо з трею.","f.rl":"Трекер рулетки","f.rl.d":"Статистика, яку вводиш вручну. У гру не лізе.","safe.kicker":"Зроблено безпечно","safe.h2":"Нічого, що загрожує баном","safe.text":"Bone Boost змінює лише файл налаштувань гри та параметри користувача Windows (HKCU). Не відкриває й не чіпає процес гри, не інжектить, файли гри не змінює — безпечно для EAC. Профіль драйвера і файл налаштувань змінюються лише за закритої ROB RUN, і все зберігається в бекап.","chip.eac":"<b>Безпечно для EAC</b> — без інʼєкцій","chip.hkcu":"Лише <b>HKCU</b> і файл налаштувань","chip.rev":"<b>Відкочується</b> — повні бекапи","chip.svc":"Без фонових служб","final.h2":"Налаштуй ROB RUN під себе","final.p":"Завантаж один раз. Далі оновлюється сам із GitHub.","foot":"Не повʼязано з ROB RUN та його розробниками."}};
+const L = {"en":{"nav.features":"Features","nav.safety":"Safety","nav.download":"Download","hero.eyebrow":"For ROB RUN · Windows 10/11","hero.h1a":"Bone Boost","hero.h1b":"raises ROB RUN","hero.sub":"Graphics, Windows and NVIDIA settings in one app. No injection, EAC-safe, and every change is reversible.","btn.download":"Download for Windows","btn.all":"All versions","hero.meta":"Free · 64-bit · Russian / English / Ukrainian · no installation","demo.hint":"Live demo — the real menu from the app. Click the tabs, flip the switches, change the theme.","win.title":"Bone Boost","ui.apply":"Apply","m.dash":"Dashboard","m.max":"Boost","m.gfx":"Graphics","m.tw":"Tweaks","m.win":"Windows","m.nv":"NVIDIA","m.potato":"Potato","m.stretch":"Stretch","m.diag":"PC check","m.rl":"Roulette","m.wiki":"Wiki","m.guide":"Guide","m.set":"Settings","dash.h":"Dashboard","st.game":"Game","st.gpu":"Graphics card","st.ram":"RAM","st.backups":"Backups","dv.game":"writing allowed","dv.gpu":"NVIDIA GeForce RTX","dv.gpu2":"12 GB VRAM","dv.ram":"18.0 GB","dv.ram2":"free","dv.bk":"8","dv.bk2":"not rolled back","dash.paths":"Paths","path.settings":"Settings file","path.exe":"Game exe","path.backup":"Backup folder","pv.settings":"…\\Kefir\\ROB RUN\\settings\\settings_steam_….dat","pv.exe":"C:\\Program Files (x86)\\Steam\\steamapps\\common\\Rob Run\\ROB RUN.exe","pv.backup":"C:\\Users\\…\\RobRunBooster_backup","acc.title":"Steam account","acc.text":"Each account has its own settings file. The choice is kept only in this window.","acc.opt":"Most recent file","hist.title":"Change history","hist.text":"Every “Apply” makes a backup. Roll back newest first.","hist.live":"active","hist.1":"Stretch","hist.2":"Texture limit 768 MB instead of 1280","hist.3":"Extra sources","hd.1":"30.11.2026 20:57:52","hd.2":"30.11.2026 20:57:50","hd.3":"27.11.2026 00:38:47","dash.rb.title":"Roll back","dash.rb.text":"Restores the exact state from a backup: the settings file and registry values. Values that did not exist before are deleted.","dash.rb.hint":"The “Roll back” button at the bottom rolls back the backup picked here.","side.title":"Settings only","side.text":"Edits the game settings file, per-user Windows settings and the NVIDIA driver game profile. Never touches the game process or files. Everything can be undone.","sel.count0":"Selected: 0","btn.dry":"Dry run","btn.rollback":"Roll back","btn.apply":"Apply","max.h":"Boost","max.d":"A preset only ticks the items. Everything is written on “Apply”.","p.balance":"Balance","p.balance.d":"Turns off heavy effects, picture close to default.","p.perf":"Performance","p.perf.d":"All Graphics items plus system tweaks for more FPS.","p.potato":"Potato","p.potato.d":"Lowest geometry and load for the weakest machines.","p.clear":"Clear","p.clear.d":"Removes every tick. Nothing is written.","p.select":"Select","p.selected":"Selected","max.status":"Preset chosen: {0}. Press Apply to write it.","max.applied":"{0} applied to the game file.","gfx.h":"Graphics & Tweaks","gfx.d":"Individual switches written into the game settings file.","g.ssr":"Screen-space reflections","g.grass":"Grass density","g.water":"Water quality","g.shadows":"Dynamic shadows","g.lod":"View distance (LOD)","g.tex":"Texture quality","g.aniso":"Anisotropic filtering","tw.h":"Tweaks","tw.d":"Extra in-game tweaks for a cleaner, faster picture.","tw.fps":"Show FPS counter","tw.vig":"Vignette off","tw.mblur":"Motion blur off","tw.chroma":"Chromatic aberration off","tw.cross":"Center crosshair","win.h":"Windows","win.d":"Safe Windows tweaks — only HKCU and power settings.","w.power":"High-performance power plan","w.bg":"Lower background programs while playing","w.hags":"Hardware-accelerated GPU scheduling","w.mouse":"Mouse acceleration off","w.sticky":"Sticky Keys off","nv.h":"NVIDIA","nv.d":"Writes a driver profile and a smooth low-latency mode.","n.cap":"FPS cap","n.lowlat":"Low latency mode","n.vsync":"V-Sync","n.smooth":"Smooth mode","pt.h":"Potato","pt.d":"Squeezes the most FPS out of a weak PC. Picture quality drops hard.","pt.scale":"Render scale","pt.shadows":"Shadows off","pt.fx":"Effects off","pt.draw":"Minimum draw distance","pt.tex":"Lowest textures","st.h":"Stretch","st.d":"Changes the monitor itself, not the game. Reverts in 15 seconds if you do nothing.","st.res":"Resolution","st.scale":"GPU scaling","st.note":"Main monitor · 15-second revert","dg.h":"PC check","dg.d":"Reads your hardware and suggests a preset. Reads nothing from the game.","dg.cpu":"Processor","dg.cpu.v":"8 cores · OK","dg.gpu":"Graphics card","dg.gpu.v":"NVIDIA · driver up to date","dg.ram":"Memory","dg.ram.v":"16 GB · OK","dg.verdict":"Suggestion","dg.verdict.v":"Performance preset fits","rl.h":"Roulette tracker","rl.d":"You type what dropped by hand. It never reads the game.","rl.likely":"Most likely next","rl.red":"Red","rl.black":"Black","rl.note":"Statistics only. Roulette has no memory — every spin is independent.","wk.h":"Wiki","wk.d":"Short answers to the usual questions.","wk.1":"Is it safe for EAC? — Yes. It never touches the game process.","wk.2":"Will it get me banned? — No. Only HKCU and the settings file change.","wk.3":"How do I undo everything? — Press Clear, or restore the backup.","gd.h":"Guide","gd.d":"Three steps to your first boost.","gd.1":"1 — Close ROB RUN so the settings file can be written.","gd.2":"2 — On Boost, pick a preset and press Apply.","gd.3":"3 — Start the game. Not happy? Press Clear to roll back.","set.h":"Settings","set.d":"Look and launch options.","s.theme":"Theme","s.theme.light":"Light","s.theme.dark":"Dark","s.admin":"Start with admin rights","s.console":"Show console","s.side":"Window buttons","s.left":"Left","s.right":"Right","feat.kicker":"What it does","feat.h2":"Everything in one window","f.boost":"Boost","f.boost.d":"Presets — Balance, Performance, Potato — that write graphics settings into the game file.","f.gfx":"Graphics & Tweaks","f.gfx.d":"Individual switches: SSR, grass, water, LOD, textures, anisotropy and more.","f.win":"Windows","f.win.d":"Power plan, lower background programs while playing, HAGS state and safe HKCU tweaks.","f.nv":"NVIDIA","f.nv.d":"Writes a driver profile and a smooth mode — FPS cap, low latency, V-Sync.","f.stretch":"Stretch","f.stretch.d":"Sets the monitor resolution and GPU scaling, with a 15-second revert.","f.colour":"Colour","f.colour.d":"Saturation and gamma over the screen while you play. Game files stay untouched.","f.profiles":"Profiles","f.profiles.d":"Save your own setting sets and share them by a short code.","f.tray":"Tray & hotkey","f.tray.d":"Ctrl+Alt+F10 toggles stretch, right from the tray.","f.rl":"Roulette tracker","f.rl.d":"A statistics tool you fill in by hand. It never reads the game.","safe.kicker":"Built to be safe","safe.h2":"Nothing that risks a ban","safe.text":"Bone Boost changes only the game's settings file and your Windows user settings (HKCU). It never opens or touches the game process, never injects and never changes game files — so it is safe for EAC. The driver profile and the settings file are changed only while ROB RUN is closed, and everything is backed up first.","chip.eac":"<b>EAC-safe</b> — never injects","chip.hkcu":"Only <b>HKCU</b> and the settings file","chip.rev":"<b>Reversible</b> — full backups","chip.svc":"No background services","final.h2":"Make ROB RUN yours","final.p":"Download once. It updates itself from GitHub.","foot":"Not affiliated with ROB RUN or its developers."},"ru":{"nav.features":"Возможности","nav.safety":"Безопасность","nav.download":"Скачать","hero.eyebrow":"Для ROB RUN · Windows 10/11","hero.h1a":"Bone Boost","hero.h1b":"прокачивает ROB RUN","hero.sub":"Настройки графики, Windows и NVIDIA в одном окне. Без инъекций, безопасно для EAC, всё откатывается.","btn.download":"Скачать для Windows","btn.all":"Все версии","hero.meta":"Бесплатно · 64-bit · русский / английский / украинский · без установки","demo.hint":"Живое демо — настоящее меню из приложения. Кликай вкладки, щёлкай переключатели, меняй тему.","win.title":"Bone Boost","ui.apply":"Применить","m.dash":"Главная","m.max":"Буст","m.gfx":"Графика","m.tw":"Твики","m.win":"Windows","m.nv":"NVIDIA","m.potato":"Картошка","m.stretch":"Растяг","m.diag":"Проверка ПК","m.rl":"Рулетка","m.wiki":"Вики","m.guide":"Гайд","m.set":"Настройки","dash.h":"Главная","st.game":"Игра","st.gpu":"Видеокарта","st.ram":"ОЗУ","st.backups":"Бэкапы","dv.game":"запись разрешена","dv.gpu":"NVIDIA GeForce RTX","dv.gpu2":"12 ГБ VRAM","dv.ram":"18.0 ГБ","dv.ram2":"свободно","dv.bk":"8","dv.bk2":"неоткатанных","dash.paths":"Пути","path.settings":"Файл настроек","path.exe":"Exe игры","path.backup":"Папка бэкапов","pv.settings":"…\\Kefir\\ROB RUN\\settings\\settings_steam_….dat","pv.exe":"C:\\Program Files (x86)\\Steam\\steamapps\\common\\Rob Run\\ROB RUN.exe","pv.backup":"C:\\Users\\…\\RobRunBooster_backup","acc.title":"Steam-аккаунт","acc.text":"У каждого аккаунта свой файл настроек. Выбор хранится только в этом окне.","acc.opt":"Самый свежий файл","hist.title":"История изменений","hist.text":"Каждое «Применить» создаёт бэкап. Откатывать можно только от нового к старому.","hist.live":"действует","hist.1":"Растяг","hist.2":"Лимит текстур 768 МБ вместо 1280","hist.3":"Дополнительные источники","hd.1":"30.11.2026 20:57:52","hd.2":"30.11.2026 20:57:50","hd.3":"27.11.2026 00:38:47","dash.rb.title":"Откат","dash.rb.text":"Возвращает точное состояние из бэкапа: файл настроек и значения реестра. Значения, которых раньше не было, удаляются.","dash.rb.hint":"Кнопка «Откатить» внизу окна откатывает выбранный здесь бэкап.","side.title":"Только настройки","side.text":"Правит файл настроек игры, параметры Windows текущего пользователя и профиль игры в драйвере NVIDIA. Процесс и файлы игры не трогает. Всё откатывается.","sel.count0":"Выбрано: 0","btn.dry":"Dry-run","btn.rollback":"Откатить","btn.apply":"Применить","max.h":"Буст","max.d":"Пресет только отмечает пункты. Всё пишется по кнопке «Применить».","p.balance":"Баланс","p.balance.d":"Выключает тяжёлые эффекты, картинка близка к обычной.","p.perf":"Быстродействие","p.perf.d":"Все пункты «Графики» плюс системные твики ради FPS.","p.potato":"Картошка","p.potato.d":"Минимум геометрии и нагрузки для слабых ПК.","p.clear":"Сбросить","p.clear.d":"Снимает все отметки. Ничего не пишется.","p.select":"Выбрать","p.selected":"Выбрано","max.status":"Выбран пресет: {0}. Нажми «Применить», чтобы записать.","max.applied":"«{0}» записан в файл игры.","gfx.h":"Графика и твики","gfx.d":"Отдельные переключатели, которые пишутся в файл настроек игры.","g.ssr":"Отражения (SSR)","g.grass":"Плотность травы","g.water":"Качество воды","g.shadows":"Динамические тени","g.lod":"Дальность прорисовки (LOD)","g.tex":"Качество текстур","g.aniso":"Анизотропная фильтрация","tw.h":"Твики","tw.d":"Доп. внутриигровые твики ради чистой и быстрой картинки.","tw.fps":"Показывать счётчик FPS","tw.vig":"Выключить виньетку","tw.mblur":"Выключить размытие движения","tw.chroma":"Выключить хроматическую аберрацию","tw.cross":"Прицел по центру","win.h":"Windows","win.d":"Безопасные твики Windows — только HKCU и электропитание.","w.power":"План «Высокая производительность»","w.bg":"Снижать фоновые программы в игре","w.hags":"Аппаратное ускорение GPU (HAGS)","w.mouse":"Выключить ускорение мыши","w.sticky":"Выключить залипание клавиш","nv.h":"NVIDIA","nv.d":"Пишет профиль драйвера и плавный режим с низкой задержкой.","n.cap":"Лимит FPS","n.lowlat":"Режим низкой задержки","n.vsync":"V-Sync","n.smooth":"Плавный режим","pt.h":"Картошка","pt.d":"Выжимает максимум FPS из слабого ПК. Качество картинки сильно падает.","pt.scale":"Масштаб рендера","pt.shadows":"Выключить тени","pt.fx":"Выключить эффекты","pt.draw":"Минимальная прорисовка","pt.tex":"Самые низкие текстуры","st.h":"Растяг","st.d":"Меняет сам монитор, а не игру. Откат за 15 секунд, если ничего не нажимать.","st.res":"Разрешение","st.scale":"Масштабирование видеокартой","st.note":"Главный монитор · откат за 15 секунд","dg.h":"Проверка ПК","dg.d":"Читает железо и советует пресет. Из игры ничего не читает.","dg.cpu":"Процессор","dg.cpu.v":"8 ядер · ОК","dg.gpu":"Видеокарта","dg.gpu.v":"NVIDIA · драйвер свежий","dg.ram":"Память","dg.ram.v":"16 ГБ · ОК","dg.verdict":"Совет","dg.verdict.v":"Подойдёт пресет «Быстродействие»","rl.h":"Трекер рулетки","rl.d":"Что выпало, вводишь вручную. В игру не лезет.","rl.likely":"Скорее всего дальше","rl.red":"Красное","rl.black":"Чёрное","rl.note":"Только статистика. У рулетки нет памяти — каждый спин независим.","wk.h":"Вики","wk.d":"Короткие ответы на частые вопросы.","wk.1":"Безопасно для EAC? — Да. Процесс игры не трогается.","wk.2":"Забанят? — Нет. Меняются только HKCU и файл настроек.","wk.3":"Как всё откатить? — Нажми «Сбросить» или восстанови бэкап.","gd.h":"Гайд","gd.d":"Три шага до первого буста.","gd.1":"1 — Закрой ROB RUN, чтобы можно было записать файл настроек.","gd.2":"2 — На «Бусте» выбери пресет и нажми «Применить».","gd.3":"3 — Запусти игру. Не понравилось? Нажми «Сбросить».","set.h":"Настройки","set.d":"Внешний вид и запуск.","s.theme":"Тема","s.theme.light":"Светлая","s.theme.dark":"Тёмная","s.admin":"Запускать с правами админа","s.console":"Показывать консоль","s.side":"Кнопки окна","s.left":"Слева","s.right":"Справа","feat.kicker":"Что умеет","feat.h2":"Всё в одном окне","f.boost":"Буст","f.boost.d":"Пресеты — «Баланс», «Быстродействие», «Картошка» — пишут настройки графики в файл игры.","f.gfx":"Графика и твики","f.gfx.d":"Отдельные переключатели: SSR, трава, вода, LOD, текстуры, анизотропия и другое.","f.win":"Windows","f.win.d":"План электропитания, приоритет фоновых программ, состояние HAGS и безопасные твики HKCU.","f.nv":"NVIDIA","f.nv.d":"Пишет профиль драйвера и плавный режим — лимит FPS, низкая задержка, V-Sync.","f.stretch":"Растяг","f.stretch.d":"Ставит разрешение монитора и масштабирование видеокартой, возврат за 15 секунд.","f.colour":"Цвет","f.colour.d":"Насыщенность и гамма поверх экрана во время игры. Файлы игры не меняются.","f.profiles":"Профили","f.profiles.d":"Свои наборы настроек и обмен коротким кодом.","f.tray":"Трей и горячая клавиша","f.tray.d":"Ctrl+Alt+F10 переключает растяг прямо из трея.","f.rl":"Трекер рулетки","f.rl.d":"Статистика, которую вводишь вручную. В игру не лезет.","safe.kicker":"Сделано безопасно","safe.h2":"Ничего, что грозит баном","safe.text":"Bone Boost меняет только файл настроек игры и параметры пользователя Windows (HKCU). Не открывает и не трогает процесс игры, не инжектит, файлы игры не меняет — безопасно для EAC. Профиль драйвера и файл настроек меняются только при закрытой ROB RUN, и всё сохраняется в бэкап.","chip.eac":"<b>Безопасно для EAC</b> — без инъекций","chip.hkcu":"Только <b>HKCU</b> и файл настроек","chip.rev":"<b>Откатывается</b> — полные бэкапы","chip.svc":"Без фоновых служб","final.h2":"Настрой ROB RUN под себя","final.p":"Скачай один раз. Дальше обновляется сам с GitHub.","foot":"Не связано с ROB RUN и его разработчиками."},"uk":{"nav.features":"Можливості","nav.safety":"Безпека","nav.download":"Завантажити","hero.eyebrow":"Для ROB RUN · Windows 10/11","hero.h1a":"Bone Boost","hero.h1b":"прокачує ROB RUN","hero.sub":"Налаштування графіки, Windows і NVIDIA в одному вікні. Без інʼєкцій, безпечно для EAC, усе відкочується.","btn.download":"Завантажити для Windows","btn.all":"Усі версії","hero.meta":"Безкоштовно · 64-bit · російська / англійська / українська · без встановлення","demo.hint":"Жива демонстрація — справжнє меню з застосунку. Клікай вкладки, перемикай тумблери, зміни тему.","win.title":"Bone Boost","ui.apply":"Застосувати","m.dash":"Головна","m.max":"Буст","m.gfx":"Графіка","m.tw":"Твіки","m.win":"Windows","m.nv":"NVIDIA","m.potato":"Картопля","m.stretch":"Розтяг","m.diag":"Перевірка ПК","m.rl":"Рулетка","m.wiki":"Вікі","m.guide":"Гайд","m.set":"Налаштування","dash.h":"Головна","st.game":"Гра","st.gpu":"Відеокарта","st.ram":"ОЗП","st.backups":"Резервні копії","dv.game":"запис дозволено","dv.gpu":"NVIDIA GeForce RTX","dv.gpu2":"12 ГБ VRAM","dv.ram":"18.0 ГБ","dv.ram2":"вільно","dv.bk":"8","dv.bk2":"невідкочених","dash.paths":"Шляхи","path.settings":"Файл налаштувань","path.exe":"Exe гри","path.backup":"Папка резервних копій","pv.settings":"…\\Kefir\\ROB RUN\\settings\\settings_steam_….dat","pv.exe":"C:\\Program Files (x86)\\Steam\\steamapps\\common\\Rob Run\\ROB RUN.exe","pv.backup":"C:\\Users\\…\\RobRunBooster_backup","acc.title":"Steam-акаунт","acc.text":"У кожного акаунта свій файл налаштувань. Вибір зберігається лише в цьому вікні.","acc.opt":"Найсвіжіший файл","hist.title":"Історія змін","hist.text":"Кожне «Застосувати» створює резервну копію. Відкочувати можна лише від нової до старої.","hist.live":"діє","hist.1":"Розтяг","hist.2":"Ліміт текстур 768 МБ замість 1280","hist.3":"Додаткові джерела","hd.1":"30.11.2026 20:57:52","hd.2":"30.11.2026 20:57:50","hd.3":"27.11.2026 00:38:47","dash.rb.title":"Відкат","dash.rb.text":"Повертає точний стан із резервної копії: файл налаштувань і значення реєстру. Значення, яких раніше не було, видаляються.","dash.rb.hint":"Кнопка «Відкотити» внизу вікна відкочує вибрану тут копію.","side.title":"Лише налаштування","side.text":"Змінює файл налаштувань гри, параметри Windows поточного користувача та профіль гри в драйвері NVIDIA. Процес і файли гри не чіпає. Усе відкочується.","sel.count0":"Вибрано: 0","btn.dry":"Dry-run","btn.rollback":"Відкотити","btn.apply":"Застосувати","max.h":"Буст","max.d":"Пресет лише позначає пункти. Усе пишеться по кнопці «Застосувати».","p.balance":"Баланс","p.balance.d":"Вимикає важкі ефекти, картинка близька до звичайної.","p.perf":"Швидкодія","p.perf.d":"Усі пункти «Графіки» плюс системні твіки заради FPS.","p.potato":"Картопля","p.potato.d":"Мінімум геометрії й навантаження для слабких ПК.","p.clear":"Скинути","p.clear.d":"Знімає всі позначки. Нічого не пишеться.","p.select":"Вибрати","p.selected":"Вибрано","max.status":"Вибрано пресет: {0}. Натисни «Застосувати», щоб записати.","max.applied":"«{0}» записано у файл гри.","gfx.h":"Графіка і твіки","gfx.d":"Окремі перемикачі, що пишуться у файл налаштувань гри.","g.ssr":"Відбиття (SSR)","g.grass":"Щільність трави","g.water":"Якість води","g.shadows":"Динамічні тіні","g.lod":"Дальність промальовування (LOD)","g.tex":"Якість текстур","g.aniso":"Анізотропна фільтрація","tw.h":"Твіки","tw.d":"Додаткові внутрішньоігрові твіки заради чистої і швидкої картинки.","tw.fps":"Показувати лічильник FPS","tw.vig":"Вимкнути віньєтку","tw.mblur":"Вимкнути розмиття руху","tw.chroma":"Вимкнути хроматичну аберацію","tw.cross":"Приціл по центру","win.h":"Windows","win.d":"Безпечні твіки Windows — лише HKCU та живлення.","w.power":"План «Висока продуктивність»","w.bg":"Знижувати фонові програми в грі","w.hags":"Апаратне прискорення GPU (HAGS)","w.mouse":"Вимкнути прискорення миші","w.sticky":"Вимкнути залипання клавіш","nv.h":"NVIDIA","nv.d":"Пише профіль драйвера й плавний режим з низькою затримкою.","n.cap":"Ліміт FPS","n.lowlat":"Режим низької затримки","n.vsync":"V-Sync","n.smooth":"Плавний режим","pt.h":"Картопля","pt.d":"Вичавлює максимум FPS зі слабкого ПК. Якість картинки сильно падає.","pt.scale":"Масштаб рендера","pt.shadows":"Вимкнути тіні","pt.fx":"Вимкнути ефекти","pt.draw":"Мінімальне промальовування","pt.tex":"Найнижчі текстури","st.h":"Розтяг","st.d":"Змінює сам монітор, а не гру. Повернення за 15 секунд, якщо нічого не натискати.","st.res":"Роздільність","st.scale":"Масштабування відеокартою","st.note":"Головний монітор · повернення за 15 секунд","dg.h":"Перевірка ПК","dg.d":"Читає залізо й радить пресет. З гри нічого не читає.","dg.cpu":"Процесор","dg.cpu.v":"8 ядер · ОК","dg.gpu":"Відеокарта","dg.gpu.v":"NVIDIA · драйвер свіжий","dg.ram":"Памʼять","dg.ram.v":"16 ГБ · ОК","dg.verdict":"Порада","dg.verdict.v":"Підійде пресет «Швидкодія»","rl.h":"Трекер рулетки","rl.d":"Що випало, вводиш вручну. У гру не лізе.","rl.likely":"Найімовірніше далі","rl.red":"Червоне","rl.black":"Чорне","rl.note":"Лише статистика. У рулетки немає памʼяті — кожен спін незалежний.","wk.h":"Вікі","wk.d":"Короткі відповіді на часті запитання.","wk.1":"Безпечно для EAC? — Так. Процес гри не чіпається.","wk.2":"Забанять? — Ні. Змінюються лише HKCU і файл налаштувань.","wk.3":"Як усе відкотити? — Натисни «Скинути» або віднови бекап.","gd.h":"Гайд","gd.d":"Три кроки до першого бусту.","gd.1":"1 — Закрий ROB RUN, щоб можна було записати файл налаштувань.","gd.2":"2 — На «Бусті» вибери пресет і натисни «Застосувати».","gd.3":"3 — Запусти гру. Не сподобалось? Натисни «Скинути».","set.h":"Налаштування","set.d":"Вигляд і запуск.","s.theme":"Тема","s.theme.light":"Світла","s.theme.dark":"Темна","s.admin":"Запускати з правами адміна","s.console":"Показувати консоль","s.side":"Кнопки вікна","s.left":"Ліворуч","s.right":"Праворуч","feat.kicker":"Що вміє","feat.h2":"Усе в одному вікні","f.boost":"Буст","f.boost.d":"Пресети — «Баланс», «Швидкодія», «Картопля» — пишуть налаштування графіки у файл гри.","f.gfx":"Графіка і твіки","f.gfx.d":"Окремі перемикачі: SSR, трава, вода, LOD, текстури, анізотропія та інше.","f.win":"Windows","f.win.d":"План живлення, пріоритет фонових програм, стан HAGS і безпечні твіки HKCU.","f.nv":"NVIDIA","f.nv.d":"Пише профіль драйвера й плавний режим — ліміт FPS, низька затримка, V-Sync.","f.stretch":"Розтяг","f.stretch.d":"Ставить роздільність монітора й масштабування відеокартою, повернення за 15 секунд.","f.colour":"Колір","f.colour.d":"Насиченість і гама поверх екрана під час гри. Файли гри не змінюються.","f.profiles":"Профілі","f.profiles.d":"Власні набори налаштувань та обмін коротким кодом.","f.tray":"Трей і гаряча клавіша","f.tray.d":"Ctrl+Alt+F10 перемикає розтяг прямо з трею.","f.rl":"Трекер рулетки","f.rl.d":"Статистика, яку вводиш вручну. У гру не лізе.","safe.kicker":"Зроблено безпечно","safe.h2":"Нічого, що загрожує баном","safe.text":"Bone Boost змінює лише файл налаштувань гри та параметри користувача Windows (HKCU). Не відкриває й не чіпає процес гри, не інжектить, файли гри не змінює — безпечно для EAC. Профіль драйвера і файл налаштувань змінюються лише за закритої ROB RUN, і все зберігається в бекап.","chip.eac":"<b>Безпечно для EAC</b> — без інʼєкцій","chip.hkcu":"Лише <b>HKCU</b> і файл налаштувань","chip.rev":"<b>Відкочується</b> — повні бекапи","chip.svc":"Без фонових служб","final.h2":"Налаштуй ROB RUN під себе","final.p":"Завантаж один раз. Далі оновлюється сам із GitHub.","foot":"Не повʼязано з ROB RUN та його розробниками."}};
 const LANGS = ['ru','en','uk'];
+let cur = 'en';
+function t(k){ return (L[cur]||L.en)[k] ?? (L.en[k] ?? ''); }
 function setLang(code){
+  cur = code;
   const d = L[code] || L.en;
-  document.documentElement.lang = code; var _s=document.getElementById('shot'); if(_s) _s.src='preview-'+code+'.jpg';
+  document.documentElement.lang = code;
   document.querySelectorAll('[data-i]').forEach(function(e){ e.innerHTML = d[e.getAttribute('data-i')] ?? ''; });
-  document.querySelectorAll('#langsw button').forEach(function(b){ b.classList.toggle('on', b.dataset.l === code); });
+  document.querySelectorAll('#langsw button, #sfLangs button').forEach(function(b){ b.classList.toggle('on', b.dataset.l === code); });
+  renderBoost();
   try { localStorage.setItem('lang', code); } catch(e){}
 }
-document.querySelectorAll('#langsw button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.l); }); });
+document.querySelectorAll('#langsw button, #sfLangs button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.l); }); });
+
+const app = document.getElementById('app');
+document.querySelectorAll('.mitem').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.mitem').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    const tab = b.dataset.tab;
+    document.querySelectorAll('.pane').forEach(function(p){ p.classList.toggle('on', p.dataset.pane === tab); });
+  });
+});
+document.querySelectorAll('.tog').forEach(function(t){ t.addEventListener('click', function(){ t.classList.toggle('on'); }); });
+document.querySelectorAll('.seg').forEach(function(s){
+  s.addEventListener('click', function(e){
+    const b = e.target.closest('button'); if(!b || b.dataset.th) return;
+    s.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+  });
+});
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function setTheme(dark){
+  app.classList.toggle('dark', dark);
+  document.getElementById('themebtn').innerHTML = dark ? SUN : MOON;
+  document.querySelectorAll('#setTheme button').forEach(function(b){ b.classList.toggle('on', (b.dataset.th==='dark')===dark); });
+}
+document.getElementById('themebtn').addEventListener('click', function(){ setTheme(!app.classList.contains('dark')); });
+document.querySelectorAll('#setTheme button').forEach(function(b){ b.addEventListener('click', function(){ setTheme(b.dataset.th==='dark'); }); });
+let chosen = null;
+function renderBoost(){
+  document.querySelectorAll('.pc').forEach(function(c){
+    c.querySelector('.pcbtn').textContent = c.classList.contains('sel') ? t('p.selected') : t('p.select');
+  });
+  const st = document.getElementById('boostStatus');
+  if(st) st.textContent = chosen ? t('max.status').replace('{0}', t(chosen)) : '';
+}
+document.querySelectorAll('.pc').forEach(function(c){
+  c.querySelector('.pcbtn').addEventListener('click', function(){
+    document.querySelectorAll('.pc').forEach(function(x){ x.classList.remove('sel'); });
+    c.classList.add('sel'); chosen = c.dataset.preset; renderBoost();
+  });
+});
+document.getElementById('boostApply').addEventListener('click', function(){
+  const st = document.getElementById('boostStatus');
+  st.textContent = chosen ? t('max.applied').replace('{0}', t(chosen)) : t('max.status').replace('{0}','—');
+});
+(function(){
+  const RED = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+  const board = document.getElementById('rlboard');
+  const hot = new Set([27,14,5]);
+  let hh='';
+  for(let n=0;n<=36;n++){
+    const cls = n===0 ? 'grn' : RED.has(n) ? 'red' : 'blk';
+    hh += '<div class="num '+cls+(hot.has(n)?' hot':'')+'">'+n+'</div>';
+  }
+  board.innerHTML = hh;
+  board.querySelectorAll('.num').forEach(function(d){ d.addEventListener('click', function(){ d.classList.toggle('hot'); }); });
+})();
+
 let saved; try { saved = localStorage.getItem('lang'); } catch(e){}
-const nav = (navigator.language||'en').slice(0,2);
-setLang(LANGS.includes(saved) ? saved : (LANGS.includes(nav) ? nav : 'en'));
+const nl = (navigator.language||'en').slice(0,2);
+setTheme(false);
+setLang(LANGS.includes(saved) ? saved : (LANGS.includes(nl) ? nl : 'en'));
 </script>
 </body>
 </html>
